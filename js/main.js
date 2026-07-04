@@ -417,6 +417,26 @@ function initialiserPaiement() {
   const btnSaveNumber = document.querySelector(".btn-save-number");
   if (btnSaveNumber) {
     btnSaveNumber.onclick = () => {
+      // 1. On transforme le tableau 'cart' en format JSON
+      const commandeJSON = JSON.stringify(cart);
+
+      // 2. On simule l'envoi vers une API Fictive avec Fetch (POST)
+      fetch("https://api-fictive.wacdo.fr/envoyer-commande", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: commandeJSON,
+      })
+        .then((response) => {
+          console.log("Commande envoyée à l'API fictive !", commandeJSON);
+        })
+        .catch((error) => {
+          // L'API étant fictive, cela génère une erreur dans la console, ce qui est normal.
+          console.error("Erreur attendue (API fictive) :", error);
+        });
+
+      // 3. On passe à l'écran de remerciement
       document.getElementById("number-order").classList.remove("active");
       document.getElementById("screen-thanks").classList.add("active");
     };
